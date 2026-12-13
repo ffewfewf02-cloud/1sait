@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Червоний поріг — барбершоп в Одесі</title>
+<meta name="description" content="Барбершоп «Червоний поріг» в Одесі. Чоловічі стрижки від 600 ₴, запис за 30 секунд.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F0E0D; --panel:#171514; --text:#F3EEE6; --muted:#A8A199;
+  --line:rgba(243,238,230,.16); --accent:#D9372B; --accent-h:#C02E23;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.ico{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;text-decoration:none}
+.logo i{width:16px;height:16px;border-left:8px solid var(--accent);border-bottom:8px solid var(--accent)}
+nav ul{display:none;list-style:none;gap:32px}
+nav a{text-decoration:none;color:var(--muted);font-size:15px}
+nav a:hover{color:var(--text)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;font:500 16px/1 "Onest",sans-serif;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:4px;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--accent-h);border-color:var(--accent-h)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--text);background:transparent}
+.btn.sm{height:40px;padding:0 16px;font-size:15px}
+
+/* grid frame */
+.frame{border:1px solid var(--line);border-bottom:0}
+.frame>*{border-bottom:1px solid var(--line)}
+
+/* hero */
+.hero-copy{padding:32px 16px 48px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:4px 12px;font-size:14px;color:var(--muted);margin-bottom:24px}
+h1{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-.01em;max-width:560px}
+.lead{margin-top:24px;font-size:18px;line-height:28px;color:var(--muted);max-width:480px}
+.lead b{color:var(--text);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.note{margin-top:24px;font-size:14px;color:var(--muted)}
+.cells{display:grid;grid-template-columns:1fr 1fr}
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:var(--accent);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cell:nth-child(2n){border-right:0}
+.cell:nth-last-child(-n+2){border-bottom:0}
+.cell.photo{color:var(--muted);flex-direction:column;gap:8px;font-size:14px;background:var(--panel)}
+.step{height:8px;background:var(--accent)}
+
+/* facts strip */
+.strip{display:grid;grid-template-columns:1fr}
+.strip div{padding:24px 16px;border-bottom:1px solid var(--line)}
+.strip div:last-child{border-bottom:0}
+.strip strong{display:block;font-size:24px;line-height:32px}
+.strip span{color:var(--muted);font-size:14px}
+
+/* sections */
+section{padding:64px 0}
+h2{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.01em}
+.sub{margin-top:8px;color:var(--muted);max-width:520px}
+.head{margin-bottom:32px}
+
+/* services */
+.list{list-style:none;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.list h3{font-size:18px;font-weight:500}
+.list small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.price{font-weight:700;font-size:20px;color:var(--accent);white-space:nowrap}
+.more{margin-top:32px}
+
+/* why */
+.why{display:grid;grid-template-columns:1fr;border:1px solid var(--line)}
+.why article{padding:32px 24px;border-bottom:1px solid var(--line)}
+.why article:last-child{border-bottom:0}
+.why strong{display:block;font-size:40px;line-height:48px;color:var(--accent)}
+.why h3{font-size:20px;margin-top:16px}
+.why p{margin-top:8px;color:var(--muted)}
+
+/* works */
+.works{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-right:0;border-bottom:0}
+.work{aspect-ratio:4/5;background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:14px}
+
+/* reviews */
+.reviews{display:grid;gap:16px}
+.review{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:16px}
+.review q{quotes:none;font-size:17px;line-height:26px}
+.review footer{all:unset;margin-top:auto;font-weight:500}
+.review footer span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.stub{align-self:flex-start;font-size:13px;line-height:20px;border:1px dashed var(--accent);color:var(--accent);padding:4px 8px;border-radius:4px}
+
+/* location */
+.loc{display:grid;gap:32px}
+.dl{border-top:1px solid var(--line)}
+.dl div{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dl dt{flex:0 0 112px;color:var(--muted);font-size:15px}
+.dl dd{flex:1}
+.map{min-height:256px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--muted);text-align:center;padding:24px;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px}
+.map .pin{color:var(--accent)}
+.map .btn{background:var(--bg)}
+
+/* form */
+#book{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bookgrid{display:grid;gap:32px}
+form{display:grid;gap:24px}
+label{display:block;font-size:15px;font-weight:500;margin-bottom:8px}
+input{width:100%;height:48px;padding:0 16px;font:400 16px "Onest",sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:4px}
+input:focus{outline:none;border-color:var(--accent)}
+input[aria-invalid="true"]{border-color:var(--accent)}
+.err{display:none;margin-top:8px;font-size:14px;color:#FF8A80}
+input[aria-invalid="true"]+.err{display:block}
+.ok{display:none;border:1px solid var(--accent);padding:24px;border-radius:4px}
+.ok strong{display:block;font-size:20px;margin-bottom:8px}
+.small{font-size:13px;color:var(--muted)}
+
+/* footer */
+.foot{padding:48px 0 32px}
+.fgrid{display:grid;gap:32px}
+.fgrid h4{font-size:15px;color:var(--muted);font-weight:400;margin-bottom:8px}
+.fgrid a{text-decoration:none}
+.fgrid a:hover{color:var(--accent)}
+.copy{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+
+@media (min-width:768px){
+  .wrap{padding:0 32px}
+  nav ul{display:flex}
+  h1{font-size:56px;line-height:64px}
+  .strip{grid-template-columns:repeat(3,1fr)}
+  .strip div{border-bottom:0;border-right:1px solid var(--line);padding:32px}
+  .strip div:last-child{border-right:0}
+  .why{grid-template-columns:repeat(3,1fr)}
+  .why article{border-bottom:0;border-right:1px solid var(--line)}
+  .why article:last-child{border-right:0}
+  .works{grid-template-columns:repeat(3,1fr)}
+  .work{aspect-ratio:1}
+  .reviews{grid-template-columns:repeat(3,1fr)}
+  .loc,.bookgrid{grid-template-columns:1fr 1fr;gap:64px}
+  .fgrid{grid-template-columns:2fr 1fr 1fr 1fr}
+  section{padding:96px 0}
+}
+@media (min-width:1120px){
+  .hero{display:grid;grid-template-columns:3fr 2fr}
+  .hero-copy{padding:64px 48px 80px;border-right:1px solid var(--line)}
+  .cells{align-content:stretch}
+  .cell{aspect-ratio:auto}
+  .hero{border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="scissors" viewBox="0 0 32 32"><circle cx="8" cy="9" r="3.5"/><circle cx="8" cy="23" r="3.5"/><path d="M11 11l17 13M11 21L28 8"/></symbol>
+  <symbol id="razor" viewBox="0 0 32 32"><path d="M4 12h20v6H4zM24 15h4M8 18v4M4 22h8"/></symbol>
+  <symbol id="clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></symbol>
+  <symbol id="pin" viewBox="0 0 32 32"><path d="M16 28s9-8 9-15a9 9 0 10-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="13" r="3"/></symbol>
+  <symbol id="image" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="2"/><circle cx="12" cy="13" r="2"/><path d="M4 23l7-6 5 4 4-3 8 6"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Червоний поріг — на початок"><i aria-hidden="true"></i>Червоний поріг</a>
+    <nav aria-label="Основне меню">
+      <ul>
+        <li><a href="#services">Послуги</a></li>
+        <li><a href="#works">Роботи</a></li>
+        <li><a href="#reviews">Відгуки</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+    <a class="btn sm" href="#book">Записатися</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="frame hero" style="border-top:0">
+      <div class="hero-copy">
+        <span class="tag">Барбершоп в Одесі</span>
+        <h1>Чоловічі стрижки, які тримають форму</h1>
+        <p class="lead">Барбершоп «Червоний поріг» у центрі Одеси. Стрижка від <b>600 ₴</b>, запис за 30 секунд.</p>
+        <div class="cta">
+          <a class="btn" href="#book">Записатися</a>
+          <a class="btn ghost" href="#services">Дивитися послуги</a>
+        </div>
+        <p class="note">Щодня з 10:00 до 21:00. Вул. Дерибасівська, 00</p> <!-- ЗАМІНИТИ: адреса -->
+      </div>
+      <div class="cells" aria-hidden="true">
+        <div class="cell photo"><svg class="ico"><use href="#image"/></svg>Фото барбершопу</div>
+        <div class="cell"><svg class="ico"><use href="#scissors"/></svg></div>
+        <div class="cell"><svg class="ico"><use href="#razor"/></svg></div>
+        <div class="cell"><svg class="ico"><use href="#clock"/></svg></div>
+      </div>
+    </div>
+    <div class="step" aria-hidden="true"></div>
+    <div class="frame" style="border-top:0">
+      <div class="strip">
+        <div><strong>від 600 ₴</strong><span>чоловіча стрижка</span></div>
+        <div><strong>10:00–21:00</strong><span>щодня, без вихідних</span></div>
+        <div><strong>Центр Одеси</strong><span>п'ять хвилин від Дерибасівської</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <h2>Послуги та ціни</h2>
+        <p class="sub">Ціна фінальна. Без доплат за довге волосся чи миття голови.</p>
+      </div>
+      <!-- ЗАМІНИТИ: ціни та тривалість -->
+      <ul class="list">
+        <li><div><h3>Чоловіча стрижка</h3><small>45 хв</small></div><span class="price">600 ₴</span></li>
+        <li><div><h3>Стрижка + борода</h3><small>75 хв</small></div><span class="price">950 ₴</span></li>
+        <li><div><h3>Моделювання бороди</h3><small>30 хв</small></div><span class="price">400 ₴</span></li>
+        <li><div><h3>Королівське гоління</h3><small>45 хв</small></div><span class="price">700 ₴</span></li>
+        <li><div><h3>Дитяча стрижка</h3><small>30 хв</small></div><span class="price">450 ₴</span></li>
+        <li><div><h3>Укладання</h3><small>15 хв</small></div><span class="price">250 ₴</span></li>
+      </ul>
+      <div class="more"><a class="btn" href="#book">Записатися</a></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2>Чому обирають нас</h2></div>
+      <div class="why">
+        <article><strong>7+ років</strong><h3>Досвід майстрів</h3><p>Кожен майстер має практику у професійних барбершопах і знає, як стрижка поводиться через тиждень.</p></article>
+        <article><strong>Без черг</strong><h3>Запис на точний час</h3><p>Ви приходите до визначеного часу. Затримка не більше 10 хвилин.</p></article>
+        <article><strong>100%</strong><h3>Стерильний інструмент</h3><p>Дезінфекція після кожного клієнта, окремі комплекти для гоління.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2>Наші роботи</h2><p class="sub">Тут буде добірка реальних робіт майстрів.</p></div>
+      <!-- ЗАМІНИТИ: додати реальні фото замість заглушок -->
+      <div class="works">
+        <div class="work"><svg class="ico"><use href="#image"/></svg>Фото роботи</div>
+        <div class="work"><svg class="ico"><use href="#image"/></svg>Фото роботи</div>
+        <div class="work"><svg class="ico"><use href="#image"/></svg>Фото роботи</div>
+        <div class="work"><svg class="ico"><use href="#image"/></svg>Фото роботи</div>
+        <div class="work"><svg class="ico"><use href="#image"/></svg>Фото роботи</div>
+        <div class="work"><svg class="ico"><use href="#image"/></svg>Фото роботи</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2>Відгуки клієнтів</h2></div>
+      <!-- ЗАМІНИТИ: вигадані імена й тексти на реальні відгуки -->
+      <div class="reviews">
+        <article class="review"><span class="stub">Приклад відгуку — замінити на реальний</span><q>Прийшов без запису, але майстер знайшов вікно. Стрижка тримає форму вже третій тиждень.</q><footer>Андрій<span>Клієнт з 2024 року</span></footer></article>
+        <article class="review"><span class="stub">Приклад відгуку — замінити на реальний</span><q>Нарешті місце, де не чекаєш годину. Прийшов на 18:00, о 18:00 сидів у кріслі.</q><footer>Максим<span>Стрижка + борода</span></footer></article>
+        <article class="review"><span class="stub">Приклад відгуку — замінити на реальний</span><q>Водив сина на першу стрижку. Майстер знайшов підхід, дитина задоволена.</q><footer>Олег<span>Дитяча стрижка</span></footer></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" style="padding-top:0">
+    <div class="wrap loc">
+      <div>
+        <div class="head"><h2>Як дістатися</h2></div>
+        <!-- ЗАМІНИТИ: адреса, орієнтири, маршрути -->
+        <dl class="dl">
+          <div><dt>Адреса</dt><dd>Одеса, вул. Дерибасівська, 00</dd></div>
+          <div><dt>Орієнтир</dt><dd>Вхід з двору, поруч з Міським садом. Червоні двері.</dd></div>
+          <div><dt>Пішки</dt><dd>5 хвилин від Дерибасівської та Приморського бульвару.</dd></div>
+          <div><dt>Транспорт</dt><dd>Зупинка «Грецька площа», тролейбуси та маршрутки.</dd></div>
+          <div><dt>Години</dt><dd>Щодня з 10:00 до 21:00</dd></div>
+        </dl>
+      </div>
+      <div class="map">
+        <svg class="ico pin" style="width:48px;height:48px"><use href="#pin"/></svg>
+        <span>Вул. Дерибасівська, 00, Одеса</span>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Дерибасівська+Одеса" target="_blank" rel="noopener">Відкрити в Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap bookgrid">
+      <div>
+        <h2>Запис на стрижку</h2>
+        <p class="sub">Залиште ім'я та телефон. Адміністратор зателефонує протягом 15 хвилин і підбере зручний час.</p>
+      </div>
+      <div>
+        <form id="form" novalidate>
+          <div>
+            <label for="name">Ім'я</label>
+            <input id="name" name="name" type="text" autocomplete="given-name" required placeholder="Як до вас звертатися">
+            <p class="err">Вкажіть ім'я</p>
+          </div>
+          <div>
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+380 (__) ___ __ __">
+            <p class="err">Введіть номер повністю: +380 і 9 цифр</p>
+          </div>
+          <button class="btn" type="submit">Записатися</button>
+          <p class="small">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних для зв'язку з вами.</p>
+        </form>
+        <div class="ok" id="ok" role="status" tabindex="-1"><strong>Дякуємо!</strong>Ми зателефонуємо протягом 15 хвилин.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><i aria-hidden="true"></i>Червоний поріг</a>
+        <p class="small" style="margin-top:16px;max-width:280px">Чоловічі стрижки та догляд за бородою в центрі Одеси.</p>
+      </div>
+      <div><h4>Телефон</h4><a href="tel:+380000000000">+38 (000) 000 00 00</a></div> <!-- ЗАМІНИТИ: телефон -->
+      <div><h4>Адреса і години</h4><p>Вул. Дерибасівська, 00</p><p>Щодня 10:00–21:00</p></div>
+      <div><h4>Ми в мережі</h4><p><a href="#" rel="noopener">Instagram</a></p><p><a href="#" rel="noopener">Telegram</a></p></div> <!-- ЗАМІНИТИ: посилання -->
+    </div>
+    <p class="copy">© 2026 Червоний поріг. Усі права захищено.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('form'),name=document.getElementById('name'),phone=document.getElementById('phone'),ok=document.getElementById('ok');
+  function digits(v){return v.replace(/\D/g,'')}
+  function mask(){
+    var d=digits(phone.value);
+    if(d.indexOf('380')===0)d=d.slice(3);else if(d.charAt(0)==='0')d=d.slice(1);
+    d=d.slice(0,9);
+    var o='+380';
+    if(d.length)o+=' ('+d.slice(0,2);
+    if(d.length>=2)o+=') '+d.slice(2,5);
+    if(d.length>=5)o+=' '+d.slice(5,7);
+    if(d.length>=7)o+=' '+d.slice(7,9);
+    phone.value=d.length?o:'';
+  }
+  phone.addEventListener('input',mask);
+  phone.addEventListener('focus',function(){if(!phone.value)phone.value='+380 ('});
+  phone.addEventListener('blur',function(){if(digits(phone.value).length<=3)phone.value=''});
+  function bad(el,state){el.setAttribute('aria-invalid',state?'true':'false')}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nOk=name.value.trim().length>=2,pOk=digits(phone.value).length===12;
+    bad(name,!nOk);bad(phone,!pOk);
+    if(!nOk){name.focus();return}
+    if(!pOk){phone.focus();return}
+    // ЗАМІНИТИ: тут підключити відправку даних (бекенд, Telegram-бот, CRM)
+    form.style.display='none';ok.style.display='block';ok.focus();
+  });
+})();
+</script>
+</body>
+</html>
